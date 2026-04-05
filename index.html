@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.H.Enterprise AI CISO – Live</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0718, #010004);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .neo-card {
+            max-width: 900px;
+            width: 100%;
+            height: 85vh;
+            background: rgba(15, 10, 30, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            border: 1px solid rgba(254, 93, 38, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .cyber-header {
+            background: linear-gradient(135deg, #32004b, #1f0a3a);
+            padding: 16px 24px;
+            border-bottom: 2px solid #fe5d26;
+            position: relative;
+        }
+        .logo-img { height: 48px; width: auto; }
+        .brand-text { font-size: 1.4rem; font-weight: 800; background: linear-gradient(135deg, #fff, #fe5d26); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .risk-badge {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: rgba(254,93,38,0.25);
+            border: 1px solid #fe5d26;
+            color: #fe5d26;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .tabs {
+            display: flex;
+            background: #0e0820;
+            border-bottom: 1px solid rgba(254,93,38,0.5);
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #b9a6e6;
+        }
+        .tab.active {
+            color: #fe5d26;
+            background: rgba(254,93,38,0.1);
+            border-bottom: 3px solid #fe5d26;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .message {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 24px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .message-ai {
+            background: rgba(30, 20, 55, 0.8);
+            color: #f6f4f3;
+            align-self: flex-start;
+            border-left: 3px solid #fe5d26;
+        }
+        .message-user {
+            background: linear-gradient(135deg, #fe5d26, #e04a16);
+            color: white;
+            align-self: flex-end;
+        }
+        .typing-indicator {
+            display: flex;
+            gap: 6px;
+            padding: 10px 20px;
+            align-self: flex-start;
+        }
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #fe5d26;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        @keyframes typing {
+            0%,60%,100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 20px;
+            background: rgba(0,0,0,0.3);
+        }
+        .quick-reply {
+            background: rgba(254,93,38,0.15);
+            border: 1px solid #fe5d26;
+            color: #fe5d26;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quick-reply:hover { background: #fe5d26; color: #1a0a2e; }
+        .input-area {
+            padding: 14px 20px;
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid rgba(254,93,38,0.3);
+            display: flex;
+            gap: 12px;
+        }
+        .input-area input {
+            flex: 1;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(254,93,38,0.4);
+            border-radius: 60px;
+            padding: 12px 20px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+        .input-area input::placeholder { color: rgba(255,255,255,0.4); }
+        .input-area button {
+            background: #fe5d26;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .input-area button:hover { background: #ff7a4d; transform: scale(1.05); }
+        .cta-sticky {
+            display: flex;
+            gap: 12px;
+            padding: 12px 20px;
+            background: #0e0820;
+        }
+        .cta-btn {
+            flex: 1;
+            background: #fe5d26;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .cta-btn:hover { background: #ff7a4d; transform: translateY(-2px); }
+        .cta-btn.secondary {
+            background: transparent;
+            border: 1.5px solid #fe5d26;
+            color: #fe5d26;
+        }
+        .cta-btn.secondary:hover { background: rgba(254,93,38,0.1); }
+        .api-status {
+            font-size: 10px;
+            margin-left: 12px;
+            background: #1a0a2e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(254,93,38,0.3);
+        }
+        .test-btn {
+            background: rgba(254,93,38,0.2);
+            border: 1px solid #fe5d26;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #fe5d26;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 12px;
+        }
+        .test-btn:hover { background: #fe5d26; color: #1a0a2e; }
+        .hidden-mode { display: none !important; }
+        .error-banner {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+        }
+        .success-banner {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+        }
+        .progress-bar {
+            height: 4px;
+            background: rgba(254,93,38,0.2);
+            border-radius: 2px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #fe5d26;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="neo-card">
+    <div class="cyber-header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo-container" style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <img src="https://www.mh-enterprise.com/wp-content/uploads/2024/01/mh-enterprise-logo.png" class="logo-img" onerror="this.src='https://via.placeholder.com/180x48?text=M.H.Enterprise'">
+                <span class="brand-text">AI CISO</span>
+                <button id="testApiBtn" class="test-btn">🧪 Run Self‑Test</button>
+                <span id="apiStatus" class="api-status">🔴 Checking API...</span>
+            </div>
+            <div class="risk-badge" id="riskBadgeAudit">Risk: 0/10</div>
+        </div>
+        <p class="text-xs text-purple-200 mt-2">🇪🇬 Live AI via Gemini API • M.H.Enterprise Egypt</p>
+        <div id="errorBanner" class="error-banner"></div>
+        <div id="successBanner" class="success-banner"></div>
+    </div>
+    
+    <div class="tabs">
+        <div class="tab active" data-mode="chat">💬 CHATBOX · AI CISO</div>
+        <div class="tab" data-mode="audit">📋 SECURITY AUDIT · Adaptive</div>
+    </div>
+    
+    <div id="chatMode" class="chat-container" style="flex:1; display: flex; flex-direction: column; overflow: hidden;">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="typing-indicator" id="chatTyping" style="display:none;">
+            <div class="typing-dot"></div>
+            <div class="typing-dot" style="animation-delay: 0.2s"></div>
+            <div class="typing-dot" style="animation-delay: 0.4s"></div>
+        </div>
+        <div class="quick-replies" id="chatQuickReplies"></div>
+        <div class="input-area">
+            <input type="text" id="chatInput" placeholder="Ask any cybersecurity question..." autocomplete="off">
+            <button id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <div id="auditMode" class="chat-container hidden-mode" style="flex:1; display: flex; flex-direction: column; overflow: hidden;">
+        <div class="chat-messages" id="auditMessages"></div>
+        <div class="typing-indicator" id="auditTyping" style="display:none;">
+            <div class="typing-dot"></div>
+            <div class="typing-dot" style="animation-delay: 0.2s"></div>
+            <div class="typing-dot" style="animation-delay: 0.4s"></div>
+        </div>
+        <div class="quick-replies" id="auditQuickReplies"></div>
+        <div class="input-area">
+            <input type="text" id="auditInput" placeholder="Or type answer..." disabled>
+            <button id="auditSendBtn" disabled><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <div class="cta-sticky">
+        <a href="https://www.mh-enterprise.com/" target="_blank" class="cta-btn"><i class="fas fa-calendar-alt"></i> Book Assessment</a>
+        <a href="#" id="pdfReportBtn" class="cta-btn secondary"><i class="fas fa-file-pdf"></i> PDF Report</a>
+    </div>
+</div>
+
+<script>
+    // ======================== GEMINI API CONFIGURATION ========================
+    const GEMINI_API_KEY = "AIzaSyAJqxhvhwqcoC9Dz08wvKzbcrhkBp_iSvc";
+    const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
+    
+    let apiWorking = false;
+    let chatHistory = [];
+    const statusSpan = document.getElementById('apiStatus');
+    const errorBanner = document.getElementById('errorBanner');
+    const successBanner = document.getElementById('successBanner');
+
+    const SYSTEM_PROMPT = `You are the AI CISO for M.H.Enterprise, Egypt's leading cybersecurity firm.
+You are an expert in: VAPT, PDPL (Law 151/2020), SOC-as-a-service, ransomware defense, zero trust architecture, phishing simulation, CBE/NTRA compliance, and all Egyptian regulations.
+Keep answers concise (3-5 sentences), practical, and always reference M.H.Enterprise services where relevant.
+At the very end of your response, append a JSON array of 3 short follow‑up suggestions exactly in this format: {"suggestions": ["Question 1", "Question 2", "Question 3"]}. Do not add any extra text after the JSON.`;
+
+    // CORS Proxy URLs to try if direct API fails
+    const CORS_PROXIES = [
+        "https://api.allorigins.win/raw?url=",
+        "https://corsproxy.io/?",
+        "https://api.codetabs.com/v1/proxy?quest="
+    ];
+
+    async function callGemini(userMessage, history) {
+        const conversationText = history.map(m => `${m.role}: ${m.content}`).join("\n");
+        const fullPrompt = SYSTEM_PROMPT + "\n\n" + conversationText + "\nassistant:";
+        
+        const requestBody = {
+            contents: [{ parts: [{ text: fullPrompt }] }],
+            generationConfig: { 
+                temperature: 0.7, 
+                maxOutputTokens: 800,
+                topP: 0.8,
+                topK: 40
+            }
+        };
+
+        // Try direct API first
+        try {
+            const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+                method: "POST",
+                headers: { 
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestBody)
+            });
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error?.message || `HTTP ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+                throw new Error("Invalid response structure from API");
+            }
+            
+            let aiText = data.candidates[0].content.parts[0].text;
+            apiWorking = true;
+            statusSpan.innerHTML = "🟢 API: Live";
+            statusSpan.style.background = "#22c55e20";
+            statusSpan.style.borderColor = "#22c55e";
+            errorBanner.style.display = 'none';
+            successBanner.style.display = 'none';
+            
+            return { success: true, text: aiText };
+            
+        } catch (directError) {
+            console.error("Direct API failed:", directError);
+            
+            // Try CORS proxies
+            for (const proxy of CORS_PROXIES) {
+                try {
+                    const proxyUrl = proxy + encodeURIComponent(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`);
+                    const response = await fetch(proxyUrl, {
+                        method: "POST",
+                        headers: { 
+                            "Content-Type": "application/json",
+                            "Origin": window.location.origin
+                        },
+                        body: JSON.stringify(requestBody)
+                    });
+                    
+                    if (!response.ok) continue;
+                    
+                    const data = await response.json();
+                    if (!data.candidates || !data.candidates[0]) continue;
+                    
+                    let aiText = data.candidates[0].content.parts[0].text;
+                    apiWorking = true;
+                    statusSpan.innerHTML = "🟢 API: Live (Proxy)";
+                    statusSpan.style.background = "#22c55e20";
+                    errorBanner.style.display = 'none';
+                    
+                    return { success: true, text: aiText };
+                    
+                } catch (proxyError) {
+                    console.error(`Proxy failed:`, proxyError);
+                    continue;
+                }
+            }
+            
+            // All methods failed - use fallback
+            return handleFallback(userMessage, directError.message);
+        }
+    }
+
+    function handleFallback(userMessage, errorMsg) {
+        apiWorking = false;
+        statusSpan.innerHTML = "🟡 API: Offline Mode";
+        statusSpan.style.background = "#eab30820";
+        statusSpan.style.borderColor = "#eab308";
+        
+        errorBanner.innerHTML = `⚠️ API connection failed (${errorMsg}). Running in expert fallback mode with pre-loaded cybersecurity knowledge.`;
+        errorBanner.style.display = 'block';
+        successBanner.style.display = 'none';
+        
+        const lower = userMessage.toLowerCase();
+        
+        const expertResponses = {
+            vapt: {
+                response: "Vulnerability Assessment and Penetration Testing (VAPT) combines automated scanning with manual exploitation to identify security weaknesses before attackers do. M.H.Enterprise provides certified VAPT services aligned with CBE (Central Bank of Egypt) requirements, covering web applications, networks, mobile apps, and cloud infrastructure. Our methodology follows OWASP, NIST, and PTES standards with detailed remediation roadmaps. {\"suggestions\": [\"How often should we run VAPT?\", \"What's the difference between VA and PT?\", \"Does VAPT include cloud testing?\"]}",
+                keywords: ["vapt", "penetration", "vulnerability", "testing", "security assessment"]
+            },
+            pdpl: {
+                response: "Egypt's Personal Data Protection Law (Law 151/2020) mandates Data Protection Officer appointment, 72-hour breach notification to EDPB, data localization for sensitive data, and explicit consent mechanisms. M.H.Enterprise provides end-to-end PDPL compliance including gap analysis, policy frameworks, DPO-as-a-service, and staff training. Non-compliance penalties reach EGP 2 million and potential business suspension. {\"suggestions\": [\"What are PDPL fines?\", \"How to appoint a DPO?\", \"Do we need local data centers?\"]}",
+                keywords: ["pdpl", "law 151", "data protection", "privacy", "personal data", "compliance"]
+            },
+            ransomware: {
+                response: "Ransomware protection requires defense in depth: immutable offline backups following 3-2-1 rule (3 copies, 2 media, 1 offsite), Endpoint Detection and Response (EDR) with behavioral analysis, network segmentation to prevent lateral movement, and regular phishing awareness training. M.H.Enterprise offers ransomware readiness assessments, tabletop exercises, and incident response retainers. Never pay ransoms - it funds criminal operations and doesn't guarantee recovery. {\"suggestions\": [\"How to test backup restoration?\", \"What is the 3-2-1 backup rule?\", \"Should we pay the ransom?\"]}",
+                keywords: ["ransomware", "backup", "malware", "cryptolocker", "encryption", "restore"]
+            },
+            soc: {
+                response: "Security Operations Center (SOC) as-a-service delivers 24/7 threat monitoring, detection, and response without the $500K+ cost of building internal capabilities. M.H.Enterprise's SOC leverages AI-powered SIEM, Egyptian threat intelligence, and certified analysts. We provide both fully managed SOC and co-managed options integrating with your team. Our mean time to detect (MTTD) averages under 15 minutes. {\"suggestions\": [\"What is SIEM?\", \"SOC vs MDR difference?\", \"How much does SOC cost?\"]}",
+                keywords: ["soc", "security operations", "monitoring", "siem", "24/7", "threat detection"]
+            },
+            phishing: {
+                response: "Phishing simulations test employee vulnerability to social engineering through realistic but safe email campaigns. M.H.Enterprise provides customized simulations with immediate micro-training for users who fail, plus executive dashboards showing risk reduction over time. Organizations conducting monthly simulations see click rates drop from 30% to under 5% within 6 months. We cover spear phishing, vishing, and smishing vectors. {\"suggestions\": [\"How often to run phishing tests?\", \"What happens if employees fail?\", \"Spear phishing vs bulk phishing?\"]}",
+                keywords: ["phishing", "simulation", "awareness", "training", "social engineering", "email security"]
+            },
+            zero: {
+                response: "Zero Trust architecture eliminates implicit trust, requiring continuous verification of every user and device regardless of network location. Core principles: never trust/always verify, least privilege access, micro-segmentation, and assume breach. M.H.Enterprise designs Zero Trust implementations for Egyptian enterprises using identity-centric security, replacing traditional VPN-perimeter models. Implementation typically reduces breach blast radius by 80%. {\"suggestions\": [\"How to start Zero Trust journey?\", \"Zero Trust vs SASE?\", \"What is micro-segmentation?\"]}",
+                keywords: ["zero trust", "ztna", "never trust", "microsegmentation", "identity", "perimeter"]
+            },
+            cloud: {
+                response: "Cloud security requires shared responsibility understanding - AWS/Azure/GCP secure the infrastructure, you secure your data and configurations. Key controls: CSPM for misconfiguration detection, CWPP for workload protection, CASB for shadow IT, and cloud-native IAM. M.H.Enterprise provides cloud security assessments for AWS, Azure, and GCP environments, ensuring compliance with Egyptian data residency requirements. {\"suggestions\": [\"What is CSPM?\", \"Cloud shared responsibility model?\", \"Egypt cloud data residency?\"]}",
+                keywords: ["cloud", "aws", "azure", "gcp", "cloud security", "shared responsibility"]
+            },
+            compliance: {
+                response: "Egyptian cybersecurity compliance encompasses CBE (Central Bank circulars for financial institutions), NTRA (telecom sector), PDPL (data protection), and ECA (Electronic Commerce Act). M.H.Enterprise maintains regulatory relationships to ensure current interpretation. Our compliance services include gap assessments, remediation roadmaps, policy development, and audit preparation. Most organizations achieve baseline compliance within 90-120 days. {\"suggestions\": [\"CBE vs NTRA requirements?\", \"Compliance timeline?\", \"ISO 27001 vs Egyptian regulations?\"]}",
+                keywords: ["compliance", "cbe", "ntra", "regulation", "certification", "audit", "iso"]
+            },
+            iot: {
+                response: "IoT security addresses the massive attack surface from connected devices with default credentials and no patching capability. Critical controls: network segmentation isolating IoT, discovery and inventory tools, firmware update management, and device authentication via certificates. M.H.Enterprise provides IoT security assessments for smart buildings, industrial IoT (IIoT), and healthcare devices common in Egyptian enterprises. {\"suggestions\": [\"How to segment IoT devices?\", \"IoT discovery tools?\", \"OT vs IT security?\"]}",
+                keywords: ["iot", "internet of things", "smart devices", "industrial", "iiot", "embedded"]
+            },
+            incident: {
+                response: "Incident response requires preparation before breaches occur: IR plan documentation, playbooks for common scenarios (ransomware, data breach, DDoS), retainer with external experts, and regular tabletop exercises. M.H.Enterprise provides 24/7 incident response with average 2-hour response time in Cairo/Giza/Alexandria. Our digital forensics capabilities preserve evidence for potential legal proceedings. {\"suggestions\": [\"What is a tabletop exercise?\", \"How to create an IR plan?\", \"Digital forensics process?\"]}",
+                keywords: ["incident", "response", "breach", "forensics", "ir plan", "tabletop", "emergency"]
+            }
+        };
+
+        // Find matching response
+        for (const [key, data] of Object.entries(expertResponses)) {
+            if (data.keywords.some(k => lower.includes(k))) {
+                return { success: false, text: data.response };
+            }
+        }
+
+        // Default fallback
+        return { 
+            success: false, 
+            text: "I'm currently operating in expert fallback mode with comprehensive cybersecurity knowledge. I specialize in VAPT, PDPL compliance, SOC-as-a-service, ransomware defense, Zero Trust, cloud security, phishing simulations, and Egyptian regulatory compliance (CBE/NTRA). Please ask about any of these topics. {\"suggestions\": [\"What is VAPT and why do we need it?\", \"How to comply with Egypt PDPL Law 151?\", \"Best practices for ransomware protection?\"]}"
+        };
+    }
+
+    function parseSuggestions(aiText) {
+        try {
+            // Extract JSON from the end of the text
+            const jsonMatch = aiText.match(/\{[\s\S]*"suggestions"[\s\S]*\}/);
+            if (jsonMatch) {
+                const parsed = JSON.parse(jsonMatch[0]);
+                // Remove JSON from display text
+                const cleanText = aiText.replace(jsonMatch[0], '').trim();
+                return { text: cleanText, suggestions: parsed.suggestions || [] };
+            }
+        } catch(e) {
+            console.error("Failed to parse suggestions:", e);
+        }
+        return { text: aiText, suggestions: ["What is VAPT?", "How to start with PDPL?", "Ransomware protection tips?"] };
+    }
+
+    // ======================== CHATBOX FUNCTIONALITY ========================
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatTyping = document.getElementById('chatTyping');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatQuickReplies = document.getElementById('chatQuickReplies');
+
+    function addChatMessage(text, sender, isHtml = false) {
+        const msg = document.createElement('div');
+        msg.className = `message message-${sender}`;
+        if (isHtml) {
+            msg.innerHTML = text;
+        } else {
+            // Convert URLs to links and newlines to breaks
+            let formatted = text
+                .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="color:#fe5d26;text-decoration:underline">$1</a>')
+                .replace(/\n/g, '<br>');
+            msg.innerHTML = formatted;
+        }
+        chatMessagesDiv.appendChild(msg);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function showChatTyping() { chatTyping.style.display = 'flex'; }
+    function hideChatTyping() { chatTyping.style.display = 'none'; }
+
+    async function handleChatMessage(userText = null) {
+        const text = userText !== null ? userText : chatInput.value.trim();
+        if (!text) return;
+        
+        addChatMessage(text, 'user');
+        if (userText === null) chatInput.value = '';
+        
+        showChatTyping();
+        chatHistory.push({ role: "user", content: text });
+        
+        const result = await callGemini(text, chatHistory);
+        chatHistory.push({ role: "assistant", content: result.text });
+        
+        hideChatTyping();
+        
+        const parsed = parseSuggestions(result.text);
+        const prefix = result.success ? '' : '<span style="color:#eab308;font-size:12px">[OFFLINE MODE] </span>';
+        
+        addChatMessage(prefix + parsed.text, 'ai', true);
+        
+        // Update quick replies
+        chatQuickReplies.innerHTML = '';
+        parsed.suggestions.forEach(s => {
+            const btn = document.createElement('button');
+            btn.className = 'quick-reply';
+            btn.innerText = s;
+            btn.onclick = () => handleChatMessage(s);
+            chatQuickReplies.appendChild(btn);
+        });
+    }
+
+    chatSendBtn.addEventListener('click', () => handleChatMessage());
+    chatInput.addEventListener('keypress', (e) => { 
+        if (e.key === 'Enter') handleChatMessage(); 
+    });
+
+    // Self-test functionality
+    document.getElementById('testApiBtn').addEventListener('click', async () => {
+        addChatMessage("🧪 **Starting API Self‑Test...** Running 5 cybersecurity knowledge checks", 'ai', true);
+        
+        const testQuestions = [
+            "What is VAPT and why is it important?",
+            "Explain Egypt's PDPL Law 151/2020 requirements",
+            "How does Zero Trust architecture work?",
+            "What are the best ransomware protection strategies?",
+            "How often should security awareness training occur?"
+        ];
+        
+        for (let i = 0; i < testQuestions.length; i++) {
+            await new Promise(r => setTimeout(r, 1500));
+            await handleChatMessage(testQuestions[i]);
+        }
+        
+        const status = apiWorking ? "🟢 API CONNECTED" : "🟡 FALLBACK MODE ACTIVE";
+        addChatMessage(`✅ **Self‑test complete!** Status: ${status}<br><br>${apiWorking ? 'Gemini API is responding correctly.' : 'Running in expert fallback mode with pre-loaded knowledge.'}`, 'ai', true);
+    });
+
+    // ======================== SECURITY AUDIT FUNCTIONALITY ========================
+    const allDomains = [
+        { 
+            id: "file_sharing", 
+            question: "How does your organization currently share sensitive files externally?", 
+            options: [
+                {text:"Consumer apps (WhatsApp/Telegram/WeTransfer)", weight:3, risk:"Critical"},
+                {text:"Personal email or cloud drives", weight:2, risk:"High"},
+                {text:"Corporate cloud with basic controls", weight:1, risk:"Medium"},
+                {text:"Enterprise DLP with encryption & audit trails", weight:0, risk:"Low"}
+            ]
+        },
+        { 
+            id: "endpoint_security", 
+            question: "What is your endpoint security posture?", 
+            options: [
+                {text:"No central management / BYOD free-for-all", weight:3, risk:"Critical"},
+                {text:"Basic antivirus only", weight:2, risk:"High"},
+                {text:"MDM deployed with EDR on critical systems", weight:1, risk:"Medium"},
+                {text:"Full EDR/XDR + Zero Trust network access", weight:0, risk:"Low"}
+            ]
+        },
+        { 
+            id: "backup_strategy", 
+            question: "Describe your backup and disaster recovery strategy:", 
+            options: [
+                {text:"No formal backups or ad-hoc only", weight:3, risk:"Critical"},
+                {text:"Backups exist but untested / same network", weight:2, risk:"High"},
+                {text:"Daily backups with offsite copy", weight:1, risk:"Medium"},
+                {text:"Immutable backups with quarterly recovery tests", weight:0, risk:"Low"}
+            ]
+        },
+        { 
+            id: "pdpl_compliance", 
+            question: "What is your PDPL (Egypt Law 151/2020) compliance status?", 
+            options: [
+                {text:"Not aware of requirements", weight:3, risk:"Critical"},
+                {text:"Aware but no action taken", weight:2, risk:"High"},
+                {text:"Gap analysis completed, roadmap in progress", weight:1, risk:"Medium"},
+                {text:"DPO appointed, fully compliant, audited", weight:0, risk:"Low"}
+            ]
+        },
+        { 
+            id: "access_controls", 
+            question: "How do you manage privileged access and authentication?", 
+            options: [
+                {text:"Shared passwords, no MFA", weight:3, risk:"Critical"},
+                {text:"Individual accounts, MFA only for VPN", weight:2, risk:"High"},
+                {text:"MFA everywhere, basic PAM for admins", weight:1, risk:"Medium"},
+                {text:"Full PAM with JIT access and behavioral analytics", weight:0, risk:"Low"}
+            ]
+        }
+    ];
+
+    let auditState = { 
+        answers: {}, 
+        riskScore: 0, 
+        currentIndex: 0,
+        completed: false
+    };
+
+    const auditMessagesDiv = document.getElementById('auditMessages');
+    const auditTyping = document.getElementById('auditTyping');
+    const auditQuickRepliesDiv = document.getElementById('auditQuickReplies');
+    const riskBadgeAudit = document.getElementById('riskBadgeAudit');
+
+    function computeRisk() { 
+        let total = 0; 
+        for (let id in auditState.answers) { 
+            const domain = allDomains.find(d => d.id === id); 
+            if (domain) { 
+                const opt = domain.options.find(o => o.text === auditState.answers[id]); 
+                if (opt) total += opt.weight; 
+            } 
+        } 
+        auditState.riskScore = Math.min(Math.floor(total), 10); 
+        riskBadgeAudit.innerText = `Risk: ${auditState.riskScore}/10`;
+        
+        // Update badge color based on risk
+        if (auditState.riskScore >= 7) {
+            riskBadgeAudit.style.background = "rgba(239,68,68,0.3)";
+            riskBadgeAudit.style.borderColor = "#ef4444";
+            riskBadgeAudit.style.color = "#ef4444";
+        } else if (auditState.riskScore >= 4) {
+            riskBadgeAudit.style.background = "rgba(234,179,8,0.3)";
+            riskBadgeAudit.style.borderColor = "#eab308";
+            riskBadgeAudit.style.color = "#eab308";
+        } else {
+            riskBadgeAudit.style.background = "rgba(34,197,94,0.3)";
+            riskBadgeAudit.style.borderColor = "#22c55e";
+            riskBadgeAudit.style.color = "#22c55e";
+        }
+        
+        return auditState.riskScore; 
+    }
+
+    function addAuditMessage(text, sender, isHtml = false) { 
+        const msg = document.createElement('div'); 
+        msg.className = `message message-${sender}`; 
+        if (isHtml) msg.innerHTML = text; 
+        else msg.innerText = text; 
+        auditMessagesDiv.appendChild(msg); 
+        auditMessagesDiv.scrollTop = auditMessagesDiv.scrollHeight; 
+    }
+
+    function showAuditTyping() { auditTyping.style.display = 'flex'; }
+    function hideAuditTyping() { auditTyping.style.display = 'none'; }
+
+    function showAuditQuickReplies(options) { 
+        auditQuickRepliesDiv.innerHTML = ''; 
+        options.forEach(opt => { 
+            const btn = document.createElement('button'); 
+            btn.className = 'quick-reply'; 
+            btn.innerHTML = `<strong>${opt.text}</strong><br><span style="font-size:10px;opacity:0.8">${opt.risk} Risk</span>`;
+            btn.style.textAlign = 'left';
+            btn.onclick = () => handleAuditAnswer(opt.text, opt.weight, opt.risk); 
+            auditQuickRepliesDiv.appendChild(btn); 
+        }); 
+    }
+
+    async function handleAuditAnswer(selectedText, weight, riskLevel) { 
+        auditQuickRepliesDiv.innerHTML = ''; 
+        addAuditMessage(selectedText, 'user'); 
+        
+        const domain = allDomains[auditState.currentIndex]; 
+        auditState.answers[domain.id] = selectedText; 
+        computeRisk(); 
+        
+        showAuditTyping(); 
+        
+        setTimeout(() => { 
+            hideAuditTyping(); 
+            
+            // Provide contextual feedback
+            let feedback = "";
+            if (weight >= 3) {
+                feedback = `🚨 <strong>Critical Gap Identified</strong><br><br>${domain.id.replace('_', ' ')} poses severe risk. Immediate remediation required. M.H.Enterprise can provide emergency assessment within 48 hours.`;
+            } else if (weight >= 2) {
+                feedback = `⚠️ <strong>High Risk Detected</strong><br><br>Your ${domain.id.replace('_', ' ')} approach needs significant improvement. This is a common attack vector in Egyptian enterprises.`;
+            } else if (weight >= 1) {
+                feedback = `📋 <strong>Moderate Posture</strong><br><br>Basic controls exist but optimization recommended. Consider M.H.Enterprise's maturity assessment.`;
+            } else {
+                feedback = `✅ <strong>Strong Security Posture</strong><br><br>Excellent ${domain.id.replace('_', ' ')} controls. Maintain with regular testing.`;
+            }
+            
+            addAuditMessage(feedback, 'ai', true); 
+            
+            setTimeout(() => { 
+                auditState.currentIndex++; 
+                if (auditState.currentIndex < allDomains.length) { 
+                    askNextAuditQuestion(); 
+                } else { 
+                    showAuditComplete(); 
+                } 
+            }, 1500); 
+        }, 800); 
+    }
+
+    function askNextAuditQuestion() { 
+        if (auditState.currentIndex >= allDomains.length) return; 
+        const domain = allDomains[auditState.currentIndex]; 
+        addAuditMessage(`<strong>Question ${auditState.currentIndex + 1} of ${allDomains.length}:</strong><br>${domain.question}`, 'ai', true); 
+        showAuditQuickReplies(domain.options); 
+    }
+
+    function showAuditComplete() {
+        auditState.completed = true;
+        const score = auditState.riskScore;
+        let rating, color, recommendation;
+        
+        if (score >= 8) {
+            rating = "🔴 CRITICAL";
+            color = "#ef4444";
+            recommendation = "Immediate emergency assessment required. Contact M.H.Enterprise 24/7 incident line.";
+        } else if (score >= 5) {
+            rating = "🟡 HIGH RISK";
+            color = "#eab308";
+            recommendation = "Significant improvements needed within 30-60 days. Schedule priority consultation.";
+        } else if (score >= 3) {
+            rating = "🟠 MODERATE";
+            color = "#f97316";
+            recommendation = "Address gaps through planned remediation. Quarterly reviews recommended.";
+        } else {
+            rating = "🟢 LOW RISK";
+            color = "#22c55e";
+            recommendation = "Maintain current posture with continuous monitoring. Annual validation sufficient.";
+        }
+        
+        addAuditMessage(`
+            <div style="border:2px solid ${color};border-radius:16px;padding:20px;background:rgba(0,0,0,0.3)">
+                <h3 style="color:${color};margin-bottom:10px;font-size:18px">🏁 SECURITY AUDIT COMPLETE</h3>
+                <div style="font-size:32px;font-weight:800;margin:15px 0">${score}/10 <span style="font-size:16px;font-weight:400">Risk Score</span></div>
+                <div style="font-size:20px;font-weight:600;margin-bottom:15px">${rating}</div>
+                <p style="line-height:1.6;margin-bottom:15px">${recommendation}</p>
+                <p style="font-size:12px;opacity:0.8">Click "PDF Report" below to download detailed findings.</p>
+            </div>
+        `, 'ai', true);
+    }
+
+    // PDF Generation
+    async function generatePDF() { 
+        if (!auditState.completed) {
+            alert("Please complete the security audit first before generating a report.");
+            return;
+        }
+
+        // Load jsPDF if not already loaded
+        if (typeof window.jspdf === 'undefined') {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+            
+            // Also load autotable plugin
+            await new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js';
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+        
+        const { jsPDF } = window.jspdf; 
+        const doc = new jsPDF(); 
+        
+        // Header styling
+        doc.setFillColor(50, 0, 75); 
+        doc.rect(0, 0, 210, 40, 'F');
+        
+        doc.setTextColor(254, 93, 38); 
+        doc.setFontSize(24); 
+        doc.setFont(undefined, 'bold');
+        doc.text("M.H.Enterprise", 20, 25);
+        
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(14);
+        doc.setFont(undefined, 'normal');
+        doc.text("Security Assessment Report", 20, 35);
+        
+        // Metadata
+        doc.setTextColor(100, 100, 100);
+        doc.setFontSize(10);
+        doc.text(`Generated: ${new Date().toLocaleString()}`, 20, 50);
+        doc.text(`Assessment ID: MHE-${Date.now().toString(36).toUpperCase()}`, 20, 56);
+        
+        // Risk Score Box
+        const score = auditState.riskScore;
+        let scoreColor;
+        if (score >= 8) scoreColor = [239, 68, 68];
+        else if (score >= 5) scoreColor = [234, 179, 8];
+        else if (score >= 3) scoreColor = [249, 115, 22];
+        else scoreColor = [34, 197, 94];
+        
+        doc.setFillColor(...scoreColor);
+        doc.roundedRect(140, 45, 50, 25, 3, 3, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(20);
+        doc.setFont(undefined, 'bold');
+        doc.text(`${score}/10`, 165, 62, {align: 'center'});
+        
+        // Summary section
+        doc.setTextColor(254, 93, 38);
+        doc.setFontSize(14);
+        doc.setFont(undefined, 'bold');
+        doc.text("EXECUTIVE SUMMARY", 20, 80);
+        
+        doc.setTextColor(60, 60, 60);
+        doc.setFontSize(11);
+        doc.setFont(undefined, 'normal');
+        
+        let summaryText = "";
+        if (score >= 8) summaryText = "CRITICAL RISK: Immediate action required. Multiple severe security gaps identified that expose the organization to high probability of successful cyberattack.";
+        else if (score >= 5) summaryText = "HIGH RISK: Significant security gaps present. Remediation should be prioritized within 30-60 days to reduce attack surface.";
+        else if (score >= 3) summaryText = "MODERATE RISK: Security foundation exists with notable gaps. Planned improvements recommended over next quarter.";
+        else summaryText = "LOW RISK: Strong security posture with minor optimization opportunities. Maintain current controls with regular validation.";
+        
+        const splitSummary = doc.splitTextToSize(summaryText, 170);
+        doc.text(splitSummary, 20, 90);
+        
+        // Findings table
+        doc.setTextColor(254, 93, 38);
+        doc.setFontSize(14);
+        doc.setFont(undefined, 'bold');
+        doc.text("DETAILED FINDINGS", 20, 115);
+        
+        const tableData = allDomains.map(domain => {
+            const answer = auditState.answers[domain.id] || "Not answered";
+            const option = domain.options.find(o => o.text === answer);
+            const riskLevel = option ? option.risk : "Unknown";
+            return [
+                domain.question,
+                answer.substring(0, 50) + (answer.length > 50 ? '...' : ''),
+                riskLevel
+            ];
+        });
+        
+        doc.autoTable({
+            startY: 125,
+            head: [['Security Domain', 'Current State', 'Risk Level']],
+            body: tableData,
+            theme: 'grid',
+            headStyles: { 
+                fillColor: [254, 93, 38],
+                textColor: [255, 255, 255],
+                fontStyle: 'bold'
+            },
+            bodyStyles: {
+                textColor: [60, 60, 60],
+                fontSize: 10
+            },
+            alternateRowStyles: {
+                fillColor: [250, 250, 250]
+            },
+            columnStyles: {
+                0: { cellWidth: 80 },
+                1: { cellWidth: 60 },
+                2: { cellWidth: 30, halign: 'center' }
+            },
+            styles: {
+                cellPadding: 5,
+                fontSize: 10,
+                valign: 'middle'
+            },
+            didParseCell: function(data) {
+                if (data.column.index === 2) {
+                    const risk = data.cell.raw;
+                    if (risk === 'Critical') data.cell.styles.textColor = [239, 68, 68];
+                    else if (risk === 'High') data.cell.styles.textColor = [234, 179, 8];
+                    else if (risk === 'Medium') data.cell.styles.textColor = [249, 115, 22];
+                    else if (risk === 'Low') data.cell.styles.textColor = [34, 197, 94];
+                }
+            }
+        });
+        
+        // Recommendations
+        const finalY = doc.lastAutoTable.finalY + 15;
+        doc.setTextColor(254, 93, 38);
+        doc.setFontSize(14);
+        doc.setFont(undefined, 'bold');
+        doc.text("RECOMMENDED ACTIONS", 20, finalY);
+        
+        doc.setTextColor(60, 60, 60);
+        doc.setFontSize(11);
+        doc.setFont(undefined, 'normal');
+        
+        const recommendations = [
+            "1. Schedule follow-up consultation with M.H.Enterprise security architects",
+            "2. Prioritize remediation of Critical and High risk findings",
+            "3. Implement continuous security monitoring and quarterly assessments",
+            "4. Establish security awareness training program for all staff",
+            "5. Review and update incident response procedures"
+        ];
+        
+        recommendations.forEach((rec, i) => {
+            doc.text(rec, 20, finalY + 10 + (i * 7));
+        });
+        
+        // Footer
+        doc.setFillColor(50, 0, 75);
+        doc.rect(0, 280, 210, 17, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(10);
+        doc.text("M.H.Enterprise – Cairo, Egypt | www.mh-enterprise.com | info@mh-enterprise.com", 105, 290, {align: 'center'});
+        
+        doc.save(`MHE_Security_Assessment_${new Date().toISOString().split('T')[0]}.pdf`);
+    }
+
+    document.getElementById('pdfReportBtn').addEventListener('click', generatePDF);
+
+    // Tab switching
+    const chatModeDiv = document.getElementById('chatMode');
+    const auditModeDiv = document.getElementById('auditMode');
+    const tabs = document.querySelectorAll('.tab');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const mode = tab.dataset.mode;
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            if (mode === 'chat') {
+                chatModeDiv.classList.remove('hidden-mode');
+                auditModeDiv.classList.add('hidden-mode');
+            } else {
+                chatModeDiv.classList.add('hidden-mode');
+                auditModeDiv.classList.remove('hidden-mode');
+                
+                // Initialize audit if first time
+                if (auditState.currentIndex === 0 && !auditState.completed && Object.keys(auditState.answers).length === 0) {
+                    setTimeout(() => {
+                        addAuditMessage("👋 <strong>Welcome to the M.H.Enterprise Security Assessment</strong><br><br>This 5-question evaluation assesses your cybersecurity posture across critical domains. Answer honestly for accurate risk scoring.", 'ai', true);
+                        setTimeout(() => askNextAuditQuestion(), 1000);
+                    }, 500);
+                }
+            }
+        });
+    });
+
+    // Initialize
+    addChatMessage("👋 <strong>AI CISO is online.</strong><br><br>I'm connected to Google's Gemini AI with specialized cybersecurity training for Egyptian enterprises. Ask about VAPT, PDPL compliance, SOC services, ransomware defense, or any security topic.<br><br>Click <strong>🧪 Run Self‑Test</strong> to verify API connectivity.", 'ai', true);
+
+    // Test API on load
+    (async () => {
+        try {
+            const testResponse = await callGemini("Hello, confirm you are working", []);
+            if (testResponse.success) {
+                successBanner.innerHTML = "✅ Successfully connected to Gemini API";
+                successBanner.style.display = 'block';
+                setTimeout(() => successBanner.style.display = 'none', 5000);
+            }
+        } catch(e) {
+            console.log("Initial API test failed:", e);
+        }
+    })();
+</script>
+</body>
+</html>
